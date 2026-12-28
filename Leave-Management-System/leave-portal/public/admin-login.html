@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Log In</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="btn btn-outline">Home Page</a>
+    <div class="topbar-title">ADMINISTRATOR PORTAL</div>
+    <div style="width:100px;"></div>
+  </header>
+
+  <main class="container">
+    <div class="form-card narrow">
+      <h1>Admin Sign In</h1>
+      <div id="alertBox" class="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="department">Select Wing <span class="req">*</span></label>
+          <select id="department" required>
+            <option value="">-- Choose Wing --</option>
+            <option value="BTech">BTech</option>
+            <option value="Polytechnic">Polytechnic</option>
+            <option value="ITI">ITI</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username <span class="req">*</span></label>
+          <input type="text" id="username" placeholder="Enter Admin Username" autocomplete="username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password <span class="req">*</span></label>
+          <input type="password" id="password" placeholder="Enter Admin Password" autocomplete="current-password" required />
+        </div>
+
+        <!-- Simple Anti-DDoS / Bot Protection -->
+        <div class="form-group">
+          <label for="captchaAnswer">Security Check: <strong id="captchaQuestion">Loading...</strong> <span class="req">*</span></label>
+          <input type="number" id="captchaAnswer" placeholder="Enter the sum" required />
+          <div class="helper-text">Protects against automated login floods and bots.</div>
+        </div>
+
+        <!-- Hidden Honeypot Field -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website_url">Leave blank</label>
+          <input type="text" id="website_url" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn btn-primary" style="width:100%;">Log In</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Leave Application Portal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="status.html" class="btn btn-outline">All Leave Status</a>
+    <div class="topbar-title">INSTITUTIONAL LEAVE PORTAL</div>
+    <a href="admin-login.html" class="btn btn-outline">Admin Log In</a>
+  </header>
+
+  <main class="container">
+    <div class="form-card">
+      <h1>Employee Leave Application Form</h1>
+      <div id="alertBox" class="alert"></div>
+
+      <form id="leaveForm" novalidate>
+        <div class="form-group">
+          <label>Select Academic Wing / Department <span class="req">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="department" value="BTech" required /> BTech</label>
+            <label><input type="radio" name="department" value="Polytechnic" required /> Polytechnic</label>
+            <label><input type="radio" name="department" value="ITI" required /> ITI</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="empId">Employee ID <span class="req">*</span></label>
+          <input type="text" id="empId" placeholder="Enter your Employee ID (e.g., EMP-102)" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="empName">Employee Full Name <span class="req">*</span></label>
+            <input type="text" id="empName" placeholder="e.g., Rahul Verma" required />
+          </div>
+          <div class="form-group">
+            <label for="empTitle">Title / Designation <span class="req">*</span></label>
+            <input type="text" id="empTitle" placeholder="e.g., Assistant Professor / Lab Assistant" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="startDate">Leave From Date <span class="req">*</span></label>
+            <input type="date" id="startDate" required />
+          </div>
+          <div class="form-group">
+            <label for="endDate">Leave To Date <span class="req">*</span></label>
+            <input type="date" id="endDate" required />
+          </div>
+        </div>
+        <div id="daysCounter" class="days-pill" style="display:none;"></div>
+
+        <div class="form-group" style="margin-top: 14px;">
+          <label for="leaveType">Leave Category <span class="req">*</span></label>
+          <select id="leaveType" required>
+            <option value="">-- Select Leave Category --</option>
+            <option value="Casual Leave">Casual Leave</option>
+            <option value="Medical Leave">Medical Leave</option>
+            <option value="Emergency Leave">Emergency Leave</option>
+            <option value="Event Leave">Event Leave</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="remarks">Explanation of Leave / Remarks <span class="req">*</span></label>
+          <textarea id="remarks" placeholder="Write the clear reason for your leave..." maxlength="1000" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="document">Upload Supported Document (Optional, Max 1 MB)</label>
+          <input type="file" id="document" accept=".pdf,.jpg,.jpeg,.png" />
+          <div class="helper-text">Allowed formats: PDF, JPG, PNG. Maximum file size: 1 MB.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email ID (OTP Verification Required) <span class="req">*</span></label>
+          <div class="inline-action">
+            <input type="email" id="email" placeholder="Enter your valid email ID" required />
+            <button type="button" id="getOtpBtn" class="btn btn-outline">Get OTP</button>
+          </div>
+        </div>
+
+        <div class="form-group" id="otpSection" style="display:none;">
+          <label for="otpInput">Enter 6-Digit OTP <span class="req">*</span></label>
+          <div class="inline-action">
+            <input type="text" id="otpInput" maxlength="6" placeholder="Enter 6-digit code sent to email" />
+            <button type="button" id="verifyOtpBtn" class="btn btn-primary">Verify OTP</button>
+          </div>
+        </div>
+
+        <div id="verifiedNotice" class="verified-badge" style="display:none; margin-bottom: 14px;">
+          ✓ Email Verified! You can now submit your leave application.
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;" disabled>
+          Submit Application
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/apply.js"></script>
+</body>
+</html>
