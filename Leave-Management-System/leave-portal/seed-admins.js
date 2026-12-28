@@ -9,7 +9,7 @@ async function seedAdmins() {
     { department: 'ITI', username: 'admin_iti', password: 'ChangeMe@ITI1' }
   ];
 
-  const notifyEmail = process.env.ADMIN_NOTIFY_EMAIL || 'admin_bpie@gmail.com';
+  const notifyEmail = process.env.ADMIN_NOTIFY_EMAIL || 'principalbpiebtech@gmail.com';
 
   for (const admin of defaultAdmins) {
     const hash = await bcrypt.hash(admin.password, 10);

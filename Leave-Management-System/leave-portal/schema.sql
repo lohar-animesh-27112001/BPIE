@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS admins (
   department VARCHAR(20) NOT NULL CHECK (department IN ('BTech', 'Polytechnic', 'ITI')),
   username VARCHAR(60) UNIQUE NOT NULL,
   password_hash TEXT NOT NULL,
-  notification_email VARCHAR(150) NOT NULL DEFAULT 'admin_bpie@gmail.com',
+  notification_email VARCHAR(150) NOT NULL DEFAULT 'principalbpiebtech@gmail.com',
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -50,3 +50,4 @@ CREATE INDEX IF NOT EXISTS idx_leaves_created_at ON leave_applications (created_
 CREATE INDEX IF NOT EXISTS idx_leaves_department_status ON leave_applications (department, status);
 CREATE INDEX IF NOT EXISTS idx_leaves_token_id ON leave_applications (token_id);
 CREATE INDEX IF NOT EXISTS idx_leaves_emp_id ON leave_applications (emp_id);
+CREATE INDEX IF NOT EXISTS idx_leaves_approved_dates ON leave_applications (status, start_date, end_date);

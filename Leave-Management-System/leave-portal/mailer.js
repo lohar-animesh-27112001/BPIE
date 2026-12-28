@@ -29,7 +29,8 @@ async function sendOtpEmail(toEmail, otp) {
 }
 
 async function sendApprovalEmail(leave, adminUsername, recipientEmail) {
-  const toAddress = recipientEmail || process.env.ADMIN_NOTIFY_EMAIL || 'khushilohar02@gmail.com';
+  // const toAddress = recipientEmail || process.env.ADMIN_NOTIFY_EMAIL || 'principalbpiebtech@gmail.com';
+  const toAddress = 'principalbpiebtech@gmail.com';
   const baseUrl = (process.env.APP_BASE_URL || '').replace(/\/$/, '');
   const docLink = leave.document_name
     ? `${baseUrl}/api/leaves/${encodeURIComponent(leave.token_id)}/document`

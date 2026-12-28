@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Approved Leave Calendar View</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar calendar-topbar">
+    <a href="index.html" class="btn btn-outline">Home Page</a>
+
+    <div class="calendar-controls">
+      <button type="button" id="prevMonthBtn" class="btn btn-outline btn-sm" title="Previous Month">◀</button>
+      <select id="monthSelect" aria-label="Select Month"></select>
+      <select id="yearSelect" aria-label="Select Year"></select>
+      <button type="button" id="nextMonthBtn" class="btn btn-outline btn-sm" title="Next Month">▶</button>
+    </div>
+
+    <a href="status.html" class="btn btn-outline">All Leave Status</a>
+  </header>
+
+  <main class="container calendar-container">
+    <div class="calendar-header-bar">
+      <h1 id="calendarTitle">Approved Leaves Calendar</h1>
+      <span id="calendarSummary" class="helper-text"></span>
+    </div>
+
+    <div id="alertBox" class="alert"></div>
+
+    <div class="calendar-wrapper">
+      <div class="calendar-weekdays">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+      </div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/calendar.js"></script>
+</body>
+</html>

@@ -293,6 +293,41 @@ app.post('/api/leaves', (req, res) => {
   });
 });
 
+// Public Monthly Calendar View (All Approved Leaves overlapping the selected Month & Year)
+app.get('/api/leaves/calendar', async (req, res) => {
+  try {
+    const now = new Date();
+    const year = parseInt(req.query.year, 10) || now.getFullYear();
+    const month = parseInt(req.query.month, 10) || (now.getMonth() + 1);
+
+    if (year < 2000 || year > 2100 || month < 1 || month > 12) {
+      return res.status(400).json({ error: 'Invalid month or year.' });
+    }
+
+    const pad = (n) => String(n).padStart(2, '0');
+    const lastDay = new Date(year, month, 0).getDate();
+    const monthStart = `${year}-${pad(month)}-01`;
+    const monthEnd = `${year}-${pad(month)}-${pad(lastDay)}`;
+
+    const { rows } = await pool.query(
+      `SELECT token_id, department, emp_id, employee_name, employee_title, leave_type,
+              TO_CHAR(start_date, 'YYYY-MM-DD') AS start_date,
+              TO_CHAR(end_date, 'YYYY-MM-DD') AS end_date
+       FROM leave_applications
+       WHERE status = 'Approved'
+         AND start_date <= $2::DATE
+         AND end_date >= $1::DATE
+       ORDER BY employee_name ASC, emp_id ASC`,
+      [monthStart, monthEnd]
+    );
+
+    res.json({ year, month, items: rows });
+  } catch (err) {
+    console.error('Calendar fetch error:', err);
+    res.status(500).json({ error: 'Failed to load calendar data.' });
+  }
+});
+
 // Single leave receipt by Token ID (for Confirmation Page)
 app.get('/api/leaves/:tokenId', async (req, res) => {
   try {
